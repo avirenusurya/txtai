@@ -115,7 +115,7 @@ class Search:
 
         # Use stored multi-vectors only when no dense or sparse index is available
         if self.multivector and not self.ann and not self.scoring:
-            results = self.multivector.batchsearch([self.negate(query)[0] for query in queries], limit)
+            results = self.multivector.batchsearch(queries, limit)
             return self.resolve([[(i, score) for i, score in result if score > 0] for result in results])
 
         # Run against base indexes
@@ -235,8 +235,8 @@ class Search:
             list of (id, score) per query
         """
 
-        # Search sparse index, escaped hyphens are searched without the backslash
-        results = self.scoring.batchsearch([self.negate(query)[0] for query in queries], limit)
+        # Search sparse index
+        results = self.scoring.batchsearch(queries, limit)
 
         # Require scores to be greater than 0
         results = [[(i, score) for i, score in r if score > 0] for r in results]

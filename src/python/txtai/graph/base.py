@@ -695,7 +695,7 @@ class Graph:
             minscore: min score to add node edge
         """
 
-        # Search for document text, escape a leading hyphen to avoid a dissimilar search
+        # Escape a leading hyphen to search for the text as-is
         queries = [f"\\{data}" if isinstance(data, str) and data.startswith("-") else data for _, data in batch]
 
         edges = []
